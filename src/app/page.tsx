@@ -11,19 +11,19 @@ export default function Home() {
 
       {/* Banner Image — responsive AVIF with LQIP blur-down */}
       <OptimizedImage
-        src="/IMG_3769.avif"
-        alt="Banner - Sunset panorama"
-        width={900}
-        height={260}
+        src="/new-cover-26.avif"
+        alt="Prarthan Agarwal seated beneath a red painting of a white cat"
+        width={1280}
+        height={615}
         variants={[
-          { src: "/IMG_3769-480w.avif", width: 480 },
-          { src: "/IMG_3769-800w.avif", width: 800 },
+          { src: "/new-cover-26-480w.avif", width: 480 },
+          { src: "/new-cover-26-800w.avif", width: 800 },
         ]}
         responsive
-        maxHeight="240px"
+        objectFit="contain"
         containerClassName="rounded-xl"
         priority
-        sizes="(max-width: 480px) 100vw, (max-width: 768px) 100vw, 900px"
+        sizes="(max-width: 768px) 100vw, 768px"
       />
 
       {/* Content */}
