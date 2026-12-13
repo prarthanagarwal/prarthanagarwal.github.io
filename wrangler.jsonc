@@ -9,11 +9,11 @@
   "keep_vars": true,
   "vars": {
     "GEMINI_MODEL": "gemini-3.5-flash-lite"
-  }
-  // No "triggers" key on purpose: wrangler then leaves the dashboard's cron triggers as they are.
-  // For the live tweet sync, create the namespace (wrangler kv namespace create prarthan-tweets)
-  // and add it here, or wrangler deploy will drop a dashboard-only binding:
-  // "kv_namespaces": [
-  //   { "binding": "TWEETS_KV", "id": "REPLACE_WITH_NAMESPACE_ID" }
-  // ],
+  },
+  // Live tweet sync: the cron refreshes tweets into KV (needs the TWEETS_API_KEY secret).
+  // Bindings and crons live here only; wrangler deploy replaces any set in the dashboard.
+  "kv_namespaces": [
+    { "binding": "TWEETS_KV", "id": "7e2c03513a3043e7b1e9f4d4e98e57a7" }
+  ],
+  "triggers": { "crons": ["*/30 * * * *"] }
 }

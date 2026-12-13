@@ -22,14 +22,11 @@ The worker pulls Prarthan's latest tweets + live X profile from
 allows **3 free requests/minute** on every account; the sync uses 2 requests per
 cron run, so it costs nothing.
 
-**One-time setup (dashboard):**
+**Setup:** the `prarthan-tweets` KV namespace, the `TWEETS_KV` binding and the
+`*/30 * * * *` cron are already in `wrangler.jsonc` and deployed. The only
+missing piece is the SocialData key:
 1. Sign up at socialdata.tools → copy your API key.
-2. Workers & Pages → **KV** → Create namespace `prarthan-tweets`.
-3. Workers & Pages → don-portfolio → **Settings**:
-   - Variables & Secrets → add secret `TWEETS_API_KEY` = your SocialData key.
-   - Variables → KV Namespace bindings → add binding **`TWEETS_KV`** → `prarthan-tweets`.
-   - Triggers → Cron Triggers → add **`*/30 * * * *`** (every 30 min; `*/15` is also fine).
-4. Deploy the new code (paste `worker/worker.deploy.js`).
+2. `npx wrangler secret put TWEETS_API_KEY` and paste it.
 
 The first chat bootstraps the cache even before the first cron fires; the
 bundled archive snapshot is the fallback whenever KV is empty. Optional
@@ -39,7 +36,7 @@ variables: `TWITTER_USER_ID`, `TWITTER_SCREEN_NAME`.
 
 1. Edit the site (or `worker/knowledge/static.md` for bot-only facts).
 2. `bun run ai:knowledge` — regenerates `knowledge.md` + `worker.deploy.js`.
-3. Paste `worker/worker.deploy.js` into the dashboard editor.
+3. `npm run worker:deploy`.
 
 ## Optional: import your X archive (deep history)
 
@@ -49,23 +46,22 @@ everything older, so the bot knows your full history.
 1. On X: Settings → Your account → **Download an archive of your data** (~24h).
 2. `bun run ai:tweets /path/to/twitter-archive.zip`
    - flags: `--limit 100` (default), `--include-retweets` (excluded by default)
-3. `bun run ai:knowledge`, then redeploy.
+3. `npm run worker:deploy`.
 
 ## Deploying
 
-**Option A — dashboard paste (current flow):**
-1. Workers & Pages → don-portfolio → Edit code.
-2. Paste the contents of `worker/worker.deploy.js`.
-3. Confirm `GEMINI_API_KEY` (+ `TWEETS_API_KEY` and `TWEETS_KV` binding for live tweets).
+```
+npx wrangler login        # once per machine
+npm run worker:deploy     # rebuilds knowledge.md, then wrangler deploy
+```
 
-**Option B — wrangler CLI:**
-```
-npx wrangler login
-npx wrangler secret put GEMINI_API_KEY
-npx wrangler secret put TWEETS_API_KEY
-# uncomment the kv_namespaces + triggers blocks in wrangler.jsonc and add your KV id
-npx wrangler deploy          # uses worker.js + wrangler.jsonc
-```
+`wrangler.jsonc` is the source of truth for bindings, vars and crons: anything
+added only in the dashboard is replaced on the next deploy (`keep_vars` keeps
+plain-text vars). Secrets are set with `npx wrangler secret put <NAME>` and
+survive deploys: `GEMINI_API_KEY`, `TWEETS_API_KEY`.
+
+`worker/worker.deploy.js` (everything inlined) still works as a fallback:
+paste it into Workers & Pages → don-portfolio → Edit code.
 
 ## Model
 
