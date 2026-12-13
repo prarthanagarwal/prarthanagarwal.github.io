@@ -51,7 +51,9 @@ async function refreshTweets(env) {
           date: t.tweet_created_at,
           text: t.full_text ?? t.text ?? "",
         }))
-        .filter((t) => t.text);
+        .filter((t) => t.text)
+        // newest first: the API puts the pinned tweet on top whatever its age; ISO dates sort as strings
+        .sort((a, b) => String(b.date).localeCompare(String(a.date)));
       if (fresh.length > 0) {
         await env.TWEETS_KV.put("tweets", JSON.stringify(fresh), {
           expirationTtl: 7 * 24 * 3600,
