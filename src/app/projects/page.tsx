@@ -8,6 +8,42 @@ import Footer from '@/components/layout/footer';
 // Project data based on the reference image
 const projects = [
   {
+    id: 6,
+    title: "Date Night",
+    description: "Little games for two people in two places.",
+    icon: "/logo/date-night.webp",
+    link: "https://date-night-with-cutie.vercel.app/",
+    external: true,
+    iconSize: 56
+  },
+  {
+    id: 7,
+    title: "Pane",
+    description: "A neat, native photo viewer for macOS.",
+    icon: "/logo/pane.webp",
+    link: "https://pane-app.vercel.app/",
+    external: true,
+    iconSize: 56
+  },
+  {
+    id: 8,
+    title: "Pinky Promise",
+    description: "An iPhone app to keep your screen-time promises with someone you trust.",
+    icon: "/logo/pinky-promise.webp",
+    link: "https://pinky-promise.app/",
+    external: true,
+    iconSize: 56
+  },
+  {
+    id: 9,
+    title: "GymBaazi",
+    description: "An iOS workout tracker, with a free open-source exercise API.",
+    icon: "/logo/gymbaazi.webp",
+    link: "https://gymbaazi.app/",
+    external: true,
+    iconSize: 56
+  },
+  {
     id: 1,
     title: "CryBaby",
     description: "A mobile app to track & enjoy your crying sessions :)",
@@ -32,7 +68,8 @@ const projects = [
     icon: "/logo/pinbasket.webp",
     link: "https://github.com/PrarthanAgarwal/pinbasket",
     external: true,
-    iconSize: 45
+    iconSize: 45,
+    archived: true
   },
   {
     id: 4,
@@ -41,7 +78,8 @@ const projects = [
     icon: "/logo/surf-time.webp",
     link: "/surf-time",
     external: false,
-    iconSize: 60
+    iconSize: 60,
+    archived: true
   },
   {
     id: 5,
@@ -61,8 +99,11 @@ export default function ProjectsPage() {
 
       <h1 className="text-4xl font-serif tracking-tight text-primary mt-8 mb-6">Projects</h1>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-        {projects.map((project) => (
+      {[false, true].map((archived) => (
+      <section key={String(archived)}>
+      {archived && <h2 className="text-2xl font-serif tracking-tight text-primary mb-6">Archived</h2>}
+      <div className={`grid grid-cols-1 md:grid-cols-2 gap-8 mb-16 ${archived ? "opacity-70" : ""}`}>
+        {projects.filter((project) => !!project.archived === archived).map((project) => (
           <div key={project.id} className="flex flex-col items-start">
             <div className="flex items-start gap-3 w-full">
               <div className={`${project.title === "F.R.I.D.A.Y (MARK II)" ? "w-16 h-16" : "w-14 h-14"} rounded-full bg-hoverColor/60 flex items-center justify-center shrink-0 mt-1 overflow-hidden`}>
@@ -122,6 +163,8 @@ export default function ProjectsPage() {
           </div>
         ))}
       </div>
+      </section>
+      ))}
 
       <Footer />
     </main>

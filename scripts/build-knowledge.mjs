@@ -39,11 +39,11 @@ for (const p of [...readProjectsPageArray(), ...featuredProjects]) {
   if (existing) {
     existing.link = existing.link || p.link;
   } else {
-    byTitle.set(key, { title: p.title, description: p.description, link: p.link });
+    byTitle.set(key, { title: p.title, description: p.description, link: p.link, archived: p.archived });
   }
 }
 const projectsSection = [...byTitle.values()]
-  .map((p) => `- **${p.title}** — ${p.description}${p.link ? `\n  Link: ${p.link}` : ""}`)
+  .map((p) => `- **${p.title}**${p.archived ? " (archived)" : ""} — ${p.description}${p.link ? `\n  Link: ${p.link}` : ""}`)
   .join("\n");
 
 const bucketSection = bucketList

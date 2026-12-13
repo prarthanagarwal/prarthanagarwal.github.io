@@ -53,18 +53,26 @@ Only facts below. Nothing here may be embellished by the persona.
 
 ## Projects
 
+- **Date Night** — Little games for two people in two places.
+  Link: https://date-night-with-cutie.vercel.app/
+- **Pane** — A neat, native photo viewer for macOS.
+  Link: https://pane-app.vercel.app/
+- **Pinky Promise** — An iPhone app to keep your screen-time promises with someone you trust.
+  Link: https://pinky-promise.app/
+- **GymBaazi** — An iOS workout tracker, with a free open-source exercise API.
+  Link: https://gymbaazi.app/
 - **CryBaby** — A mobile app to track & enjoy your crying sessions :)
   Link: https://crybaby.app/
 - **F.R.I.D.A.Y (MARK II)** — A fully open-source AI agent inspired by Tony Stark
   Link: https://github.com/PrarthanAgarwal/F.R.I.D.A.Y
-- **pinbasket** — Pinterest scraper to collect the best pins.
+- **pinbasket** (archived) — Pinterest scraper to collect the best pins.
   Link: https://github.com/PrarthanAgarwal/pinbasket
-- **Surf Time** — Browser extension to track and analyze your browsing habits.
+- **Surf Time** (archived) — Browser extension to track and analyze your browsing habits.
   Link: /surf-time
 - **Flowpad** — a minimal notepad for your thoughts to flow
   Link: https://don-flowpad.vercel.app/
-- **2026dotspace** — all things culture countdown website for the year 2026
-  Link: https://my2026.space/
+- **date-night** — little games for two people in two places
+  Link: https://date-night-with-cutie.vercel.app/
 
 ## Bucket List
 

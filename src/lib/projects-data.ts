@@ -8,14 +8,14 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: 1,
-    title: "flowpad",
-    description: "a minimal notepad for your thoughts to flow",
-    link: "https://don-flowpad.vercel.app//",
+    title: "date-night",
+    description: "little games for two people in two places",
+    link: "https://date-night-with-cutie.vercel.app/",
   },
   {
     id: 2,
-    title: "2026dotspace",
-    description: "all things culture countdown website for the year 2026",
-    link: "https://my2026.space/",
+    title: "pane",
+    description: "a neat, native photo viewer for mac",
+    link: "https://pane-app.vercel.app/",
   },
 ];

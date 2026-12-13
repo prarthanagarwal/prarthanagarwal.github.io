@@ -58,12 +58,12 @@ export default function SurfTimePage() {
           <h2 className="text-2xl font-serif text-primary mb-2">Privacy First</h2>
           <div className="bg-hoverColor/10 p-6 rounded-lg">
             <ul className="list-disc list-inside text-body space-y-2">
-              <li>All data is stored locally—nothing leaves your device</li>
+              <li>All data is stored locally on your device</li>
               <li>No trackers, no data harvesting</li>
-              <li>You're the only one who sees your waves</li>
+              <li>AI insights are optional and only run with your own Gemini key</li>
             </ul>
             <Link
-              href="/surf-time-privacy-policy.md"
+              href="/surf-time/privacy"
               className="inline-block mt-6 text-primary hover:underline"
             >
               Read our Privacy Policy →
