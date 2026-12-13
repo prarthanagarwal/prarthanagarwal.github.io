@@ -15,18 +15,17 @@ with a rich, always-current system prompt built from real sources:
 the projects page, bucket list, thoughts) so the persona can't drift out of sync
 with the site.
 
-## Live tweets (recommended — fresh, $0)
+## Live tweets (fresh, ~$0.50/month)
 
-The worker pulls Prarthan's latest tweets + live X profile from
+The worker pulls Prarthan's latest tweets and replies + live X profile from
 [SocialData.tools](https://socialdata.tools) and caches them in KV. SocialData
-allows **3 free requests/minute** on every account; the sync uses 2 requests per
-cron run, so it costs nothing.
+bills $0.0002 per tweet returned (about 20 per run) plus $0.0002 for the profile,
+so each run costs ~$0.004: every 6 hours is roughly $0.50/month.
 
 **Setup:** the `prarthan-tweets` KV namespace, the `TWEETS_KV` binding and the
-`*/30 * * * *` cron are already in `wrangler.jsonc` and deployed. The only
-missing piece is the SocialData key:
-1. Sign up at socialdata.tools → copy your API key.
-2. `npx wrangler secret put TWEETS_API_KEY` and paste it.
+`17 */6 * * *` cron (every 6 hours; keep it sparse, SocialData bills per tweet)
+live in `wrangler.jsonc`. The SocialData key is the `TWEETS_API_KEY` secret
+(`npx wrangler secret put TWEETS_API_KEY` to change it).
 
 The first chat bootstraps the cache even before the first cron fires; the
 bundled archive snapshot is the fallback whenever KV is empty. Optional

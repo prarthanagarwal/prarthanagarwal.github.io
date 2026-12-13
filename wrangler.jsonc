@@ -15,5 +15,5 @@
   "kv_namespaces": [
     { "binding": "TWEETS_KV", "id": "7e2c03513a3043e7b1e9f4d4e98e57a7" }
   ],
-  "triggers": { "crons": ["*/30 * * * *"] }
+  "triggers": { "crons": ["17 */6 * * *"] }
 }

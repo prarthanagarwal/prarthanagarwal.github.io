@@ -39,7 +39,7 @@ async function refreshTweets(env) {
   };
   try {
     const res = await fetch(
-      `https://api.socialdata.tools/twitter/user/${env.TWITTER_USER_ID || TWITTER_USER_ID}/tweets`,
+      `https://api.socialdata.tools/twitter/user/${env.TWITTER_USER_ID || TWITTER_USER_ID}/tweets-and-replies`, // replies included
       { headers },
     );
     if (res.ok) {
@@ -49,6 +49,7 @@ async function refreshTweets(env) {
         .map((t) => ({
           id: t.id_str,
           date: t.tweet_created_at,
+          replyTo: t.in_reply_to_screen_name ?? null,
           text: t.full_text ?? t.text ?? "",
         }))
         .filter((t) => t.text)
@@ -89,7 +90,7 @@ function buildTweetLines(freshTweets) {
     ? [...freshTweets, ...tweets.filter((t) => !freshTweets.some((f) => f.id === t.id))]
     : tweets;
   return all.length > 0
-    ? all.map((t) => `${t.date} — ${t.text}`).join("\n")
+    ? all.map((t) => `${t.date} — ${t.replyTo ? `(reply to @${t.replyTo}) ` : ""}${t.text}`).join("\n")
     : "(No tweets available yet — set up the live sync or import your X archive.)";
 }
 
@@ -102,7 +103,7 @@ function buildSystemInstruction(freshTweets, profile) {
 === FACTS ABOUT PRARTHAN ===
 ${knowledge}
 
-=== TWEETS (newest first; live layer auto-refreshes ~every 30 min) ===
+=== TWEETS (newest first; replies marked; live layer auto-refreshes ~every 6 hours) ===
 ${buildTweetLines(freshTweets)}`;
 }
 
@@ -310,7 +311,7 @@ export default {
     });
   },
 
-  // Cron trigger (dashboard: Settings → Triggers → Cron Triggers, */30 * * * *)
+  // Cron trigger, set in wrangler.jsonc (every 6 hours)
   async scheduled(event, env) {
     await refreshTweets(env);
   },
