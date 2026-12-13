@@ -109,6 +109,8 @@ ${buildTweetLines(freshTweets)}`;
 const WINDOW_MS = 60_000;
 const MAX_PER_MIN = 20;
 const hits = new Map();
+const MAX_MESSAGES = 20;
+const MAX_CHARS = 2000;
 function isLimited(ip) {
   const now = Date.now();
   const arr = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
@@ -179,12 +181,14 @@ export default {
       }
     }
 
-    const { messages = [] } = payload;
+    const messages = Array.isArray(payload?.messages) ? payload.messages : [];
+    // Cap history and message size so one request can't run up the Gemini bill.
     const contents = messages
-      .filter((m) => m.content?.trim())
+      .filter((m) => typeof m?.content === "string" && m.content.trim())
+      .slice(-MAX_MESSAGES)
       .map((m) => ({
         role: m.isUser ? "user" : "model",
-        parts: [{ text: m.content }],
+        parts: [{ text: m.content.slice(0, MAX_CHARS) }],
       }));
     if (contents.length === 0) {
       return new Response("No messages provided", { status: 400, headers: cors });
@@ -226,13 +230,12 @@ export default {
       const isLast = candidate === models[models.length - 1];
       if (res.status === 404) continue;
       if (res.status === 400 && !isLast) continue;
-      return new Response(lastError.text, { status: lastError.status, headers: cors });
+      break;
     }
     if (!upstream) {
-      return new Response(
-        lastError?.text || "No Gemini model in the list is available for this API key",
-        { status: lastError?.status ?? 502, headers: cors },
-      );
+      // Log Gemini's error for `wrangler tail`; never send it to visitors.
+      console.error("Gemini error", lastError?.status, lastError?.text);
+      return new Response("Upstream model error", { status: 502, headers: cors });
     }
     const base = `https://generativelanguage.googleapis.com/v1beta/models/${model}`;
 

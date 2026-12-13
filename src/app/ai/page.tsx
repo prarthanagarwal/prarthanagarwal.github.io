@@ -80,6 +80,13 @@ export default function AIChat() {
       }),
     })
       .then(async (res) => {
+        if (!res.ok) {
+          const msg = res.status === 429
+            ? "Whoa, too many questions at once. Give me a minute and try again."
+            : "Oops, something went wrong. Please try again.";
+          setMessages((prev) => prev.map((m) => (m.id === aiMsgId ? { ...m, content: msg } : m)));
+          return;
+        }
         // If the server doesn't stream, fall back to JSON
         const contentType = res.headers.get("Content-Type") || "";
         if (!res.body || (!contentType.includes("text/plain") && !contentType.includes("text/event-stream"))) {
@@ -128,7 +135,7 @@ export default function AIChat() {
       <section className="pt-4">
         <div className="flex h-[600px] flex-col text-sm">
           <div className="flex-1 overflow-y-auto rounded-lg border border-body/20 bg-amber-50/50 p-4">
-            {messages.map((message) => (
+            {messages.filter((m) => m.content).map((message) => (
               <div
                 key={message.id}
                 className={`mb-4 flex ${message.isUser ? 'justify-end' : 'justify-start'}`}
@@ -186,6 +193,7 @@ export default function AIChat() {
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 placeholder="Ask about me or my work!"
+                aria-label="Ask about me or my work"
                 className="w-full flex-1 rounded-l-full border border-body/20 px-4 py-3 focus:outline-none focus:ring-0"
               />
               <button

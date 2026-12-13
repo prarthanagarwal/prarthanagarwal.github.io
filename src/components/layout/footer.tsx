@@ -4,14 +4,16 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 
 export default function Footer() {
-  const [now, setNow] = useState(new Date());
+  // null until mounted: the static export is built at build time, so the clock must only render client-side
+  const [now, setNow] = useState<Date | null>(null);
   const [colonVisible, setColonVisible] = useState(true);
-  const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    setIsVisible(true);
+    // India has no DST, so a fixed +5:30 offset read via getUTC* gives Surat time for any visitor
+    const surat = () => new Date(Date.now() + 5.5 * 3600 * 1000);
+    setNow(surat());
 
-    const timeInterval = setInterval(() => setNow(new Date()), 60000);
+    const timeInterval = setInterval(() => setNow(surat()), 60000);
     const colonInterval = setInterval(() => {
       setColonVisible((prev) => !prev);
     }, 1000);
@@ -22,8 +24,8 @@ export default function Footer() {
     };
   }, []);
 
-  const hours = now.getHours();
-  const minutes = now.getMinutes();
+  const hours = now?.getUTCHours() ?? 0;
+  const minutes = now?.getUTCMinutes() ?? 0;
   const displayHour = hours > 12 ? hours - 12 : hours === 0 ? 12 : hours;
   const separator = colonVisible ? ":" : " ";
   const period = hours >= 12 ? "PM" : "AM";
@@ -55,23 +57,23 @@ export default function Footer() {
         </span>
         <div
           className="flex items-center gap-2"
-          style={{ opacity: isVisible ? 1 : 0 }}
+          style={{ opacity: now ? 1 : 0 }}
         >
           <div style={{ opacity: 1, transform: "none" }}>
-            <Image
+            {now && <Image
               alt={`${timeOfDay} Icon`}
               width={12}
               height={13}
               src={getTimeIcon()}
               loading="lazy"
               decoding="async"
-            />
+            />}
           </div>
           <span
             className="text-xs text-body transition duration-150"
             style={{ opacity: 1 }}
           >
-            {time}
+            {now && time}
           </span>
         </div>
       </div>
