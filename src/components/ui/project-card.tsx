@@ -18,7 +18,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         href={project.link}
         target="_blank"
         rel="noopener noreferrer"
-        className="group relative -mx-3 w-full transform rounded-lg px-3 py-2 transition-all duration-300 ease-in-out md:hover:scale-105 md:hover:bg-hoverColor"
+        className="group relative -mx-3 w-full transform rounded-lg px-3 py-2 transition duration-300 ease-in-out md:hover:scale-105 md:hover:bg-hoverColor"
       >
         <div className="flex items-center justify-between text-sm font-medium tracking-tight text-title md:group-hover:text-primary">
           <div className="flex items-center">

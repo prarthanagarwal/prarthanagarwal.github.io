@@ -18,7 +18,7 @@ export default function ThoughtCard({ thought }: ThoughtCardProps) {
   return (
     <Link
       href={`/thoughts/${thought.slug}`}
-      className="group -mx-3 mt-2 flex w-full gap-2.5 overflow-hidden rounded-xl px-3 py-3 transition-all duration-300 ease-in-out md:items-start md:hover:scale-105 md:hover:bg-hoverColor"
+      className="group -mx-3 mt-2 flex w-full gap-2.5 overflow-hidden rounded-xl px-3 py-3 transition duration-300 ease-in-out md:items-start md:hover:scale-105 md:hover:bg-hoverColor"
     >
       {thought.image && (
         <div className="h-12 w-12 flex-shrink-0 overflow-hidden rounded-lg">

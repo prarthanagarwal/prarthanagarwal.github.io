@@ -141,7 +141,7 @@ export default function OptimizedImage({
       {/* LQIP placeholder layer — always blurred */}
       {lqipSrc && (
         <div
-          className="absolute inset-0 transition-all ease-out"
+          className="absolute inset-0 transition-[opacity,transform,filter] ease-out"
           style={{
             opacity: isLoaded ? 0 : 1,
             transform: 'scale(1.1)',
@@ -170,7 +170,7 @@ export default function OptimizedImage({
           loading={priority ? 'eager' : 'lazy'}
           decoding={priority ? 'sync' : 'async'}
           fetchPriority={priority ? 'high' : 'auto'}
-          className={`absolute inset-0 w-full h-full transition-all ease-out ${className}`}
+          className={`absolute inset-0 w-full h-full transition-[opacity,transform,filter] ease-out ${className}`}
           style={{
             opacity: isLoaded ? 1 : 0,
             transform: isLoaded ? 'scale(1)' : 'scale(1.1)',

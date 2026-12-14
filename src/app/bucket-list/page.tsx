@@ -9,7 +9,7 @@ export default function BucketList() {
           Bucket List
         </h1>
         <p className="pt-2 text-base text-body">
-          inspired by <a href="https://www.ratnakar.xyz/bucketlist" target="_blank" rel="noopener noreferrer" className="text-primary no-underline underline-offset-4 transition-all duration-200 ease-in-out hover:text-title">Priyanshu Ratnakar</a>
+          inspired by <a href="https://www.ratnakar.xyz/bucketlist" target="_blank" rel="noopener noreferrer" className="text-primary no-underline underline-offset-4 transition-colors duration-200 ease-in-out hover:text-title">Priyanshu Ratnakar</a>
           {" "}- these are the things I want to do for the plot.
         </p>
 
@@ -21,7 +21,7 @@ export default function BucketList() {
             >
               {item.text}
               {item.link && (
-                <>{" "}<a href={item.link} target="_blank" rel="noopener noreferrer" className="text-primary no-underline underline-offset-4 transition-all duration-200 ease-in-out hover:text-title">{item.linkText}</a></>
+                <>{" "}<a href={item.link} target="_blank" rel="noopener noreferrer" className="text-primary no-underline underline-offset-4 transition-colors duration-200 ease-in-out hover:text-title">{item.linkText}</a></>
               )}
             </li>
           ))}

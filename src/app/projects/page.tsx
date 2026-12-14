@@ -114,7 +114,7 @@ export default function ProjectsPage() {
                     width={project.iconSize || 40}
                     height={project.iconSize || 40}
                     className="object-contain"
-                    loading="lazy"
+                    loading="eager"
                     decoding="async"
                     sizes="60px"
                   />
@@ -128,13 +128,13 @@ export default function ProjectsPage() {
                   href={project.link}
                   target="_blank"
                   rel="noreferrer"
-                  className="group relative w-full transform rounded-lg px-3 py-2 transition-all duration-300 ease-in-out block -ml-1"
+                  className="group relative w-full rounded-lg px-3 py-2 block -ml-1"
                 >
                   <div className="flex items-center justify-between text-sm font-medium tracking-tight text-title">
                     <div className="flex items-center">
                       <h3 className="text-lg relative inline-block">
                         {project.title}
-                        <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-current transition-all duration-300 group-hover:w-full"></span>
+                        <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-current transition-[width] duration-300 group-hover:w-full"></span>
                       </h3>
                       {project.external && (
                         <svg
@@ -143,7 +143,7 @@ export default function ProjectsPage() {
                           viewBox="0 0 24 24"
                           fill="none"
                           xmlns="http://www.w3.org/2000/svg"
-                          className="ml-1 text-gray-400 opacity-70 transition-all duration-300 group-hover:opacity-100 group-hover:text-primary group-hover:translate-x-[1px] group-hover:-translate-y-[1px]"
+                          className="ml-1 text-gray-400 opacity-70 transition duration-300 group-hover:opacity-100 group-hover:text-primary group-hover:translate-x-[1px] group-hover:-translate-y-[1px]"
                         >
                           <path
                             d="M7 17L17 7M17 7H8M17 7V16"

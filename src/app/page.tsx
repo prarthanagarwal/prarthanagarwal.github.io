@@ -65,7 +65,7 @@ export default function Home() {
               href="https://x.com/prarthandon/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-primary link-wavy transition-all duration-200 ease-in-out hover:text-title"
+              className="text-primary link-wavy transition-colors duration-200 ease-in-out hover:text-title"
             >
               Twitter
             </a>{" "}
@@ -76,7 +76,7 @@ export default function Home() {
               href="https://letterboxd.com/prarthanagarwal/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-primary link-wavy transition-all duration-200 ease-in-out hover:text-title"
+              className="text-primary link-wavy transition-colors duration-200 ease-in-out hover:text-title"
             >
               Letterboxd
             </a>
@@ -86,7 +86,7 @@ export default function Home() {
               ✉️{" "}
               <a
                 href="mailto:hey.prarthan@gmail.com"
-                className="ml-1 text-primary no-underline underline-offset-4 transition-all duration-200 ease-in-out hover:underline hover:text-title"
+                className="ml-1 text-primary no-underline underline-offset-4 transition-colors duration-200 ease-in-out hover:underline hover:text-title"
               >
                 hey.prarthan@gmail.com
               </a>
@@ -110,13 +110,13 @@ export default function Home() {
           </div>
 
           {/*<div className="group">
-            <p className="mt-4 w-fit rounded-md border border-body/20 bg-hoverColor/60 px-2 py-1 text-xs text-body transition-all duration-300 ease-in-out">
+            <p className="mt-4 w-fit rounded-md border border-body/20 bg-hoverColor/60 px-2 py-1 text-xs text-body transition-colors duration-300 ease-in-out">
               Feel free to explore my{" "}
               <a
                 href="https://github.com/prarthanagarwal?tab=repositories"
                 rel="noopener noreferrer"
                 target="_blank"
-                className="font-medium text-body underline underline-offset-2 transition-all duration-150 ease-in-out md:hover:text-primary md:group-hover:text-primary"
+                className="font-medium text-body underline underline-offset-2 transition-colors duration-150 ease-in-out md:hover:text-primary md:group-hover:text-primary"
               >
                 GitHub
               </a>{" "}

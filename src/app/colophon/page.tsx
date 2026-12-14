@@ -110,7 +110,7 @@ export default function Colophon() {
             rel="noopener noreferrer"
             target="_blank"
             style={{ opacity: 1, transform: "none" }}
-            className="flex items-center gap-2 text-sm text-body transition-all duration-300 ease-in-out md:hover:scale-105"
+            className="flex items-center gap-2 text-sm text-body transition duration-300 ease-in-out md:hover:scale-105"
           >
             <div className="h-10 w-10 bg-emerald-500 flex items-center justify-center rounded">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="24" height="24">
