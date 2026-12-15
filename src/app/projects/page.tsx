@@ -23,7 +23,7 @@ const projects = [
     icon: "/logo/pane.webp",
     link: "https://pane-app.vercel.app/",
     external: true,
-    iconSize: 56
+    iconSize: 46
   },
   {
     id: 8,
