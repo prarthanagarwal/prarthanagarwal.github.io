@@ -60,9 +60,9 @@ Only facts below. Nothing here may be embellished by the persona.
 - **Pinky Promise** — An iPhone app to keep your screen-time promises with someone you trust.
   Link: https://pinky-promise.app/
 - **GymBaazi** — An iOS workout tracker, with a free open-source exercise API.
-  Link: https://gymbaazi.app/
+  Link: https://gymbaazi.prarthanagarwal.com
 - **CryBaby** — A mobile app to track & enjoy your crying sessions :)
-  Link: https://crybaby.app/
+  Link: https://crybaby.prarthanagarwal.com
 - **F.R.I.D.A.Y (MARK II)** — A fully open-source AI agent inspired by Tony Stark
   Link: https://github.com/PrarthanAgarwal/F.R.I.D.A.Y
 - **pinbasket** (archived) — Pinterest scraper to collect the best pins.
@@ -70,7 +70,7 @@ Only facts below. Nothing here may be embellished by the persona.
 - **Surf Time** (archived) — Browser extension to track and analyze your browsing habits.
   Link: /surf-time
 - **Flowpad** — a minimal notepad for your thoughts to flow
-  Link: https://don-flowpad.vercel.app/
+  Link: https://flowpad.prarthanagarwal.com
 - **date-night** — little games for two people in two places
   Link: https://date-night-with-cutie.vercel.app/
 

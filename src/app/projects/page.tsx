@@ -39,7 +39,7 @@ const projects = [
     title: "GymBaazi",
     description: "An iOS workout tracker, with a free open-source exercise API.",
     icon: "/logo/gymbaazi.webp",
-    link: "https://gymbaazi.app/",
+    link: "https://gymbaazi.prarthanagarwal.com",
     external: true,
     iconSize: 56
   },
@@ -48,7 +48,7 @@ const projects = [
     title: "CryBaby",
     description: "A mobile app to track & enjoy your crying sessions :)",
     icon: "/logo/crybaby.webp",
-    link: "https://crybaby.app/",
+    link: "https://crybaby.prarthanagarwal.com",
     external: true,
     iconSize: 50
   },
@@ -86,7 +86,7 @@ const projects = [
     title: "Flowpad",
     description: "a minimal notepad for your thoughts to flow",
     icon: "/logo/flowpad.webp",
-    link: "https://don-flowpad.vercel.app/",
+    link: "https://flowpad.prarthanagarwal.com",
     external: true,
     iconSize: 75
   }
